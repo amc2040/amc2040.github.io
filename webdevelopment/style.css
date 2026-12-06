@@ -323,9 +323,30 @@ body > footer {
   gap: 10px;
 }
 
+/* Footer icons: the transition makes the hover animation ease in and out smoothly */
 .footer-contact img {
   width: 28px;
   height: 28px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Footer icon hover animation: grow, tilt, and glow (also works with keyboard focus) */
+.footer-contact li:hover img,
+.footer-contact li:focus-within img {
+  transform: scale(1.25) rotate(-8deg);
+  filter: drop-shadow(0 0 6px #FCDFE9) drop-shadow(0 0 10px #CCEBFA);
+}
+
+/* Respect visitors who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact img {
+    transition: none;
+  }
+
+  .footer-contact li:hover img,
+  .footer-contact li:focus-within img {
+    transform: none;
+  }
 }
 
 .footer-contact a {
