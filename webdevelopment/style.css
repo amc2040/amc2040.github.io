@@ -973,3 +973,12 @@ body > footer p {
     padding: 8px;
   }
 }
+/* ===== FOOTER ICON ANIMATION: icons grow and tilt on hover or focus ===== */
+.footer-contact img {
+  transition: transform 0.3s;
+}
+
+.footer-contact li:hover img,
+.footer-contact li:focus-within img {
+  transform: scale(1.25) rotate(-10deg);
+}
